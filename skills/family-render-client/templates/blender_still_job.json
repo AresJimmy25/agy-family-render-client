@@ -1,0 +1,15 @@
+{
+  "type": "blender",
+  "job_name": "示例静帧_产品主视觉",
+  "submitted_by": "填写你的称呼",
+  "blend_file": "hero.blend",
+  "blender_version": "5.3",
+  "mode": "still",
+  "frames": "1",
+  "samples": 256,
+  "resolution": [3840, 2160],
+  "format": "PNG",
+  "gpu": "A100",
+  "smoke_gpu": "L4",
+  "notes": "单帧高清渲染；也可以不写 job.json 直接把单个 .blend 拖进 01_inbox"
+}

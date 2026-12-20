@@ -1,0 +1,12 @@
+{
+  "type": "python",
+  "job_name": "示例脚本_AI批量处理",
+  "submitted_by": "填写你的称呼",
+  "entry": "run.py",
+  "args": ["--input", "data/"],
+  "requirements": [],
+  "requirements_file": null,
+  "gpu": "A100",
+  "smoke_gpu": "L4",
+  "notes": "云端会把输出目录通过环境变量 FRH_OUTPUT_DIR 传给脚本，请把成品写到该目录；试跑时 FRH_RUN_MODE=smoke"
+}

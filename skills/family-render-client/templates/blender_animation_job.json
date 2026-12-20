@@ -1,0 +1,18 @@
+{
+  "type": "blender",
+  "job_name": "示例动画_客厅夜景",
+  "submitted_by": "填写你的称呼",
+  "blend_file": "scene.blend",
+  "blender_version": "5.3",
+  "mode": "animation",
+  "frames": "1-120",
+  "smoke_frame": 1,
+  "samples": null,
+  "resolution": null,
+  "fps": 24,
+  "format": "PNG",
+  "gpu": "A100",
+  "smoke_gpu": "L4",
+  "encode_mp4": true,
+  "notes": "不填 samples/resolution/frames 时自动沿用 .blend 工程里的原设置"
+}
