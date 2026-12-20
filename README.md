@@ -48,21 +48,23 @@ flowchart LR
 
 ---
 
-## 安装到 Antigravity / Agent Skills（1 分钟）
+## 安装到 Antigravity / Agent Skills（自动全局安装，1 分钟）
 
-### macOS / Linux（全局生效，推荐）
+> 本 Skill 默认**全局安装**到 `~/.gemini/config/skills/family-render-client`（在你的所有工作区与对话中自动生效，无需每个项目单独装）。
+
+### 方式一：直接让 Antigravity 一句话自动全局安装（最省事）
+在对话里发送：
+> 「帮我把 `https://github.com/AresJimmy25/agy-family-render-client` 自动全局安装到 `~/.gemini/config/skills/`」
+
+### 方式二：终端一行自动全局安装（macOS / Linux / Windows 通用）
 ```bash
-git clone https://github.com/AresJimmy25/agy-family-render-client.git
-mkdir -p ~/.gemini/config/skills
-cp -R agy-family-render-client/skills/family-render-client ~/.gemini/config/skills/
+git clone https://github.com/AresJimmy25/agy-family-render-client.git && python3 agy-family-render-client/install.py
 ```
-
-### Windows（PowerShell，全局生效）
-```powershell
-git clone https://github.com/AresJimmy25/agy-family-render-client.git
-New-Item -ItemType Directory -Force "$env:USERPROFILE\.gemini\config\skills" | Out-Null
-Copy-Item -Recurse -Force ".\agy-family-render-client\skills\family-render-client" "$env:USERPROFILE\.gemini\config\skills\"
-```
+> Windows（PowerShell）若无 `python3`，执行：
+> ```powershell
+> git clone https://github.com/AresJimmy25/agy-family-render-client.git; py .\agy-family-render-client\install.py
+> ```
+> 支持状态检查（`--check`）、覆盖升级（直接重跑 `install.py`）与卸载（`--uninstall`）。
 
 ---
 

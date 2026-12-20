@@ -251,5 +251,21 @@ class TestClientWorkflows(unittest.TestCase):
                 self.assertTrue((dest / "hero_final_20261220_1910" / "frame_00001.png").exists())
 
 
+class TestGlobalInstaller(unittest.TestCase):
+    def test_install_check_and_uninstall(self) -> None:
+        if str(REPO_ROOT) not in sys.path:
+            sys.path.insert(0, str(REPO_ROOT))
+        import install as client_installer
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / ".gemini" / "config" / "skills"
+            self.assertEqual(client_installer.main(["--target-root", str(root), "--check"]), 1)
+            self.assertEqual(client_installer.main(["--target-root", str(root)]), 0)
+            self.assertEqual(client_installer.main(["--target-root", str(root), "--check"]), 0)
+            self.assertTrue((root / "family-render-client" / "SKILL.md").is_file())
+            self.assertEqual(client_installer.main(["--target-root", str(root), "--uninstall"]), 0)
+            self.assertEqual(client_installer.main(["--target-root", str(root), "--check"]), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

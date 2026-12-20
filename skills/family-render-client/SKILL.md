@@ -12,6 +12,8 @@ description: >-
 
 本 Skill 面向家庭组成员（使用自己的电脑与 Antigravity / Claude Code / Codex 对话），与主机端 [`agy-family-render-host`](https://github.com/AresJimmy25/agy-family-render-host) 配套协作。核心体验是：**你有渲染需求时，助手自动问一句“要不要走家庭云端 GPU 渲染？”——你点“是”，剩下的打包贴图、校验相机、生成 `job.json`、上传共享网盘和写通知文案全部自动搞定！**
 
+> **安装位置约定**：本 Skill 默认全局安装于 `~/.gemini/config/skills/family-render-client`（下文 `<skill_dir>` 默认即为此路径），全工作区自动生效；如被要求安装本仓库，务必执行仓库根目录的 `python3 install.py` 自动走全局安装。
+
 ---
 
 ## 一、触发与询问闸门（第 0 步，必须执行）
